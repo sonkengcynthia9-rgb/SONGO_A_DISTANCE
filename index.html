@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songo - Version Réseau AJAX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Le Jeu de Songo (Version Réseau AJAX)</h1>
+
+    <div id="message"></div>
+
+    <div id="barre" style="margin-bottom:15px;">
+        Tour : <span id="info-tour">-</span> &nbsp;|&nbsp; État : <span id="info-etat">-</span>
+    </div>
+
+    <div id="scores-box" style="display:flex;justify-content:center;gap:40px;margin-bottom:15px;">
+        <div id="box-nord" style="padding:10px 24px;border:2px solid #ccc;border-radius:10px;text-align:center;">
+            <div>Nord</div>
+            <div id="score-nord" style="font-size:2em;font-weight:bold;">0</div>
+        </div>
+        <div id="box-sud" style="padding:10px 24px;border:2px solid #ccc;border-radius:10px;text-align:center;">
+            <div>Sud</div>
+            <div id="score-sud" style="font-size:2em;font-weight:bold;">0</div>
+        </div>
+    </div>
+
+    <div class="tablier">
+
+        <!-- Rangée NORD : index physique 7 à 13, affiché de droite à gauche -->
+        <div class="rangee joueur2">
+            <div class="trou adverse" id="nord-6" onclick="jouer(2,6)">
+                <span id="gv-nord-6">5</span>
+            </div>
+            <div class="trou adverse" id="nord-5" onclick="jouer(2,5)">
+                <span id="gv-nord-5">5</span>
+            </div>
+            <div class="trou adverse" id="nord-4" onclick="jouer(2,4)">
+                <span id="gv-nord-4">5</span>
+            </div>
+            <div class="trou adverse" id="nord-3" onclick="jouer(2,3)">
+                <span id="gv-nord-3">5</span>
+            </div>
+            <div class="trou adverse" id="nord-2" onclick="jouer(2,2)">
+                <span id="gv-nord-2">5</span>
+            </div>
+            <div class="trou adverse" id="nord-1" onclick="jouer(2,1)">
+                <span id="gv-nord-1">5</span>
+            </div>
+            <div class="trou adverse" id="nord-0" onclick="jouer(2,0)">
+                <span id="gv-nord-0">5</span>
+            </div>
+        </div>
+
+        <!-- Rangée SUD : index physique 0 à 6, affiché de gauche à droite -->
+        <div class="rangee joueur1">
+            <div class="trou active" id="sud-0" onclick="jouer(1,0)">
+                <span id="gv-sud-0">5</span>
+            </div>
+            <div class="trou active" id="sud-1" onclick="jouer(1,1)">
+                <span id="gv-sud-1">5</span>
+            </div>
+            <div class="trou active" id="sud-2" onclick="jouer(1,2)">
+                <span id="gv-sud-2">5</span>
+            </div>
+            <div class="trou active" id="sud-3" onclick="jouer(1,3)">
+                <span id="gv-sud-3">5</span>
+            </div>
+            <div class="trou active" id="sud-4" onclick="jouer(1,4)">
+                <span id="gv-sud-4">5</span>
+            </div>
+            <div class="trou active" id="sud-5" onclick="jouer(1,5)">
+                <span id="gv-sud-5">5</span>
+            </div>
+            <div class="trou active" id="sud-6" onclick="jouer(1,6)">
+                <span id="gv-sud-6">5</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="margin-top:15px;">
+        <p>Dernier coup : <span id="dernier-coup">— Aucun —</span></p>
+    </div>
+
+    <div style="margin-top:25px;">
+        <button onclick="relancer()">🔄 Recommencer la partie</button>
+    </div>
+
+    <!-- Modal fin de partie -->
+    <div id="overlay-fin" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;">
+        <div style="background:#fff;border-radius:14px;padding:32px 48px;text-align:center;">
+            <h2 id="modal-titre">🏆 Victoire !</h2>
+            <p id="modal-texte"></p>
+            <button onclick="relancer()"> Nouvelle partie</button>
+        </div>
+    </div>
+
+    <script src="songo.js"></script>
+</body>
+</html>
